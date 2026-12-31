@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "PASTE_ADMIN_UID_HERE";
+    }
+
+    match /letters/{letterId} {
+      // Everyone can read only public letters.
+      // Private letters are readable only by the authenticated admin.
+      allow read: if resource.data.visibility == "public" || isAdmin();
+
+      // Visitors may submit a public or private letter, but cannot set
+      // extra fields, alter timestamps, or read private letters afterwards.
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          "nickname", "message", "sticker", "visibility", "createdAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "nickname", "message", "sticker", "visibility", "createdAt"
+        ])
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 1
+        && request.resource.data.nickname.size() <= 40
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() <= 1500
+        && request.resource.data.sticker is string
+        && request.resource.data.sticker.size() <= 8
+        && request.resource.data.visibility in ["public", "private"]
+        && request.resource.data.createdAt == request.time;
+
+      // No editing or deleting by visitors. Admin can moderate/delete
+      // only after adding an explicit admin-only delete/update rule if desired.
+      allow update, delete: if isAdmin();
+    }
+  }
+}
