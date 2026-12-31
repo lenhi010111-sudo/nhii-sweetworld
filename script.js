@@ -253,7 +253,9 @@ async function loadPrivateLetters(){
     $("#adminStatus").textContent=`Đã tải ${snap.size} thư riêng tư.`;
     $("#adminLogout").hidden=false;
   }catch(err){
-    $("#adminStatus").textContent="Chưa có quyền đọc thư riêng tư. Kiểm tra ADMIN_UID và Firestore Rules nha.";
+    console.error("PRIVATE LETTER ERROR:", err);
+    $("#adminStatus").textContent =
+      "Lỗi: " + err.code + " — " + err.message;
   }
 }
 $("#adminLogout").addEventListener("click",async()=>{
