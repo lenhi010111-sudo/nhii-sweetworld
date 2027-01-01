@@ -1,164 +1,220 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffeaf3">
   <meta name="description" content="Nhiii's Sweet 16 Birthday World">
   <title>Nhiii's 16th Birthday ♡</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="ambient ambient-one">♡</div><div class="ambient ambient-two">✿</div>
-  <header class="topbar" id="topbar" hidden>
-    <div class="brand">🎀 NHIII'S SWEET 16</div>
-    <div class="topbar-right"><span id="pageIndicator">01 / 07</span><button class="music-btn" id="musicToggle" type="button" aria-pressed="false">♫ PLAY MUSIC</button></div>
+  <div class="sparkles" id="sparkles"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="brand">♡ Nhiii's Sweet World</div>
+    <div class="page-count" id="pageCount">01 / 07</div>
+    <button class="music-btn" id="musicToggle" type="button">♫ Music: OFF</button>
   </header>
 
   <main>
-    
-<!-- 1. Intro -->
-<section class="screen active" id="screen-intro" aria-label="Màn hình mở đầu">
-  <div class="card intro-card">
-    <p class="eyebrow">🎀 A LITTLE SURPRISE FOR YOU 🎀</p>
 
-    <div class="big-bow" aria-hidden="true">🎀</div>
+    <!-- SCREEN 1: INTRO -->
+    <section class="screen active" id="screen-intro">
+      <div class="content">
+        <div class="eyebrow">A little magic is waiting for you</div>
+        <h1>Welcome to<br><span>Nhiii's Sweet 16</span></h1>
+        <p class="subtitle">Một thế giới nhỏ xinh được tạo nên dành riêng cho bạn ♡</p>
 
-    <h1>HELLOOO<br>MỌI NGƯỜIIII!</h1>
-
-    <p>Có một chiếc bất ngờ nho nhỏ dành cho mí bạn nèee.<br>
-    Sẵn sàng bước vào thế giới sinh nhật của tớ chưa?</p>
-
-    <div class="gift-wrap">
-      <div class="gift" id="gift">🎁</div>
-    </div>
-
-    <button class="primary" id="openGift" type="button">
-      OPEN MY GIFT 🎁
-    </button>
-
-    <p class="tiny">01.01.2027 · A LITTLE WORLD MADE WITH LOVE</p>
-  </div>
-</section>
-
-
-    <!-- 3. Cake -->
-    <section class="screen" id="screen-cake" aria-label="Thổi nến sinh nhật">
-      <div class="card content-card center">
-        <p class="eyebrow">🎂 MAKE A WISH 🎂</p>
-        <h2>Make a wish with me!</h2>
-        <p>Ehehe, đến phần quan trọng nhất rồiii.<br>Mọi người giúp tớ thổi nến với. Nhắm mắt lại, ước một điều thật xinh đẹp rồi cùng thổi nến nàooo</p>
-        <div class="cake-scene" id="cakeScene">
-          <div class="cake-emoji" id="cakeArt">🎂</div>
-          <div class="flames" id="flames"><span>🕯️</span><span>🕯️</span><span>🕯️</span></div>
+        <div class="gift-area">
+          <div class="gift" id="gift">🎁</div>
+          <p class="hint">Có một món quà đang chờ được mở đó!</p>
         </div>
-        <button class="primary" id="blow" type="button">BLOW THE CANDLES ♡</button>
-        <p id="wishResult" class="wish-result" hidden>YAYYYYY! Nến tắt rồiii!!<br>Không biết điều ước có thành sự thật hong taaa, nhưng mong tuổi 16 của tớ sẽ thật tuyệt vời khi có mọi người đấy🥺</p>
-        <p class="tiny">Bật mic không cần thiết đâu nha — chỉ cần bấm nút là nến tắt nèee.</p>
+
+        <button class="primary-btn" id="openGift" type="button">
+          Open your gift ✨
+        </button>
       </div>
-      <div class="nav-actions"><button class="soft" data-prev>← BACK</button><button class="primary" data-next>NEXT ♡</button></div>
     </section>
 
-    <!-- 4. Quiz -->
-    <section class="screen" id="screen-quiz" aria-label="Quiz về Nhiii">
-      <div class="card content-card quiz-card center">
-        <p class="eyebrow">HOW WELL DO YOU KNOW ME? ♡</p>
-        <h2>Uiii, tới phần thử thách rồiii!!</h2>
-        <p>Cùng xem mọi người hiểu tớ đến mức nào nhaaa. Đừng có tra cứu đáp án đóooo, tớ biết hết á 😾🎀</p>
-        <div class="quiz-progress"><span id="quizBar"></span></div>
-        <p class="tiny" id="qCount">Câu 1 / 15</p>
+    <!-- SCREEN 2: ABOUT -->
+    <section class="screen" id="screen-about">
+      <div class="content">
+        <div class="eyebrow">A special day for a special person</div>
+        <h2>It's your day! 🎀</h2>
+        <div class="illustration">👑 🦢 🌷</div>
+        <p class="subtitle">
+          Chúc mừng sinh nhật tuổi 16!
+          Mong rằng tuổi mới sẽ mang đến thật nhiều niềm vui,
+          những điều bất ngờ và những kỷ niệm thật đẹp.
+        </p>
+        <div class="quote-card">
+          "May your new chapter be filled with magic, love and happiness."
+        </div>
+        <button class="primary-btn" data-next type="button">Continue ♡</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: CAKE -->
+    <section class="screen" id="screen-cake">
+      <div class="content">
+        <div class="eyebrow">Make a wish</div>
+        <h2>A cake for you 🎂</h2>
+        <p class="subtitle">Nhấn vào chiếc bánh để thổi nến nhé!</p>
+
+        <div class="cake-wrap">
+          <div class="candles" id="candles">
+            <span class="candle"><i></i></span>
+            <span class="candle"><i></i></span>
+            <span class="candle"><i></i></span>
+          </div>
+          <div class="cake-top">♡ ♡ ♡</div>
+          <div class="cake-body">Sweet 16</div>
+          <div class="cake-bottom"></div>
+        </div>
+
+        <button class="primary-btn" id="blowCandles" type="button">
+          Blow the candles ✨
+        </button>
+        <p id="wishMessage" class="wish-message"></p>
+        <button class="secondary-btn" data-next type="button">Next →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: QUIZ -->
+    <section class="screen" id="screen-quiz">
+      <div class="content quiz-content">
+        <div class="eyebrow">How well do you know yourself?</div>
+        <h2>Little birthday quiz 💗</h2>
+
+        <div class="quiz-progress">
+          <span id="quizNumber">Question 1 / 15</span>
+          <div class="progress-track">
+            <div id="quizProgress"></div>
+          </div>
+        </div>
+
         <h3 id="questionText"></h3>
-        <div class="answers" id="answers"></div>
-        <p class="feedback" id="feedback" aria-live="polite"></p>
-        <button class="primary" id="nextQuestion" type="button" hidden>CÂU TIẾP THEO ♡</button>
-        <div id="scoreResult" class="score-result" hidden></div>
+        <div id="answerList" class="answer-list"></div>
+        <p id="quizFeedback"></p>
+
+        <button class="primary-btn" id="nextQuestion" type="button" disabled>
+          Next question →
+        </button>
+        <div id="quizResult"></div>
       </div>
-      <div class="nav-actions"><button class="soft" data-prev>← BACK</button><button class="soft" data-next>SKIP TO LETTERS →</button></div>
     </section>
 
-    <!-- 5. Write letter -->
-    <section class="screen" id="screen-letter" aria-label="Gửi lời chúc">
-      <div class="card content-card">
-        <div class="center">
-          <p class="eyebrow">💌 A LITTLE LETTER FOR ME ♡</p>
-          <h2>A LITTLE LETTER FOR ME ♡</h2>
-          <p>Có điều gì mà bạn muốn nhắn gửi đến tớ honggg? Một lời chúc sinh nhật, một chiếc tâm thư, vài lời yêu thương hay đơn giản chỉ là mấy dòng nhắn nhủ cũng được hếttt.<br>Tớ sẽ đọc từng chiếc thư thật cẩn thận đó nhaaa. Nên là đừng ngại viết gì cho tớ nèee!! 🥺💗</p>
-        </div>
-        <form id="letterForm">
-          <label for="nickname">Biệt danh người gửi</label>
-          <input id="nickname" maxlength="40" required placeholder="Tên đáng yêu của bạn nè...">
-          <label for="message">Nội dung lời nhắn</label>
-          <textarea id="message" maxlength="1500" required placeholder="Viết điều bạn muốn gửi đến Nhiii..."></textarea>
-          <label for="sticker">Chọn sticker trang trí cho thư</label>
-          <select id="sticker"><option>🎀</option><option>💗</option><option>🧸</option><option>🌷</option><option>🦢</option><option>🍓</option><option>🐰</option><option>👑</option><option>🎂</option><option>✨</option><option>🩰</option><option>🍰</option></select>
-          <fieldset>
-            <legend>Chọn chế độ hiển thị</legend>
-            <label class="radio-line"><input type="radio" name="visibility" value="public" checked> 🎀 Công khai: Mọi người đều có thể đọc.</label>
-            <label class="radio-line"><input type="radio" name="visibility" value="private"> 💌 Riêng tư: Chỉ Nhiii có thể xem.</label>
-          </fieldset>
-          <button class="primary full" type="submit">SEND MY LETTER ♡</button>
-          <p class="success-message" id="sentMessage" hidden>YAYYY!! Chiếc thư của bạn đã bay đến chỗ Nhiii rồiii 💌 Cảm ơn bạn vì đã dành một chút yêu thương cho tớ nhaaa!</p>
-          <p class="tiny" id="firebaseNotice">Phần gửi thư sẽ hoạt động sau khi Nhiii kết nối Firebase theo hướng dẫn trong README nhaaa 💗</p>
+    <!-- SCREEN 5: LETTER -->
+    <section class="screen" id="screen-letter">
+      <div class="content">
+        <div class="eyebrow">A little message from everyone</div>
+        <h2>Birthday letters 💌</h2>
+        <p class="subtitle">Để lại một lời chúc cho Nhiii nha!</p>
+
+        <form id="letterForm" class="letter-form">
+          <label for="nickname">Tên / biệt danh</label>
+          <input id="nickname" maxlength="40" required placeholder="Tên của bạn...">
+
+          <label for="message">Lời chúc</label>
+          <textarea id="message" maxlength="1500" required
+            placeholder="Viết lời chúc ở đây nhé..."></textarea>
+
+          <label for="sticker">Chọn một chiếc sticker</label>
+          <select id="sticker">
+            <option>💗</option>
+            <option>🎀</option>
+            <option>🌷</option>
+            <option>🧸</option>
+            <option>✨</option>
+            <option>🦢</option>
+          </select>
+
+          <label class="check-label">
+            <input type="checkbox" id="privateLetter">
+            Chỉ admin mới có thể đọc thư này
+          </label>
+
+          <button class="primary-btn" type="submit">Send your letter ♡</button>
+          <p id="letterStatus"></p>
         </form>
+
+        <button class="secondary-btn" data-next type="button">Continue →</button>
       </div>
-      <div class="nav-actions"><button class="soft" data-prev>← BACK</button><button class="primary" data-next>NEXT ♡</button></div>
     </section>
 
-    <!-- 6. Public notes -->
-    <section class="screen" id="screen-notes" aria-label="Bảng lời chúc">
-      <div class="card content-card">
-        <div class="center">
-          <p class="eyebrow">♡ LITTLE LOVE NOTES FOR NHIII ♡</p>
-          <h2>LITTLE LOVE NOTES FOR NHIII ♡</h2>
-          <p>Uiiii, nhiều thư quá trờiiii!!<br>Đây là nơi lưu giữ những lời chúc và những chiếc thư đáng yêu mà mọi người gửi đến tớ đấyyy.<br>Cùng xem mọi người đã dành những lời yêu thương nào cho tớ nàooo!! Mỗi chiếc thư đều là một món quà đặc biệt đối với tớ đó 🥺🎀</p>
+    <!-- SCREEN 6: NOTES -->
+    <section class="screen" id="screen-notes">
+      <div class="content">
+        <div class="eyebrow">Sweet little notes</div>
+        <h2>Love notes for you 🌸</h2>
+        <p class="subtitle">Những lời chúc dễ thương dành cho ngày đặc biệt này.</p>
+
+        <div class="notes-grid">
+          <div class="note">You are loved ♡</div>
+          <div class="note">Keep shining ✨</div>
+          <div class="note">Stay magical 🦢</div>
+          <div class="note">Happiest birthday! 🎂</div>
         </div>
-        <div class="letters-grid" id="publicLetters"><p class="tiny">Chưa có lời chúc công khai nào. Hãy là người đầu tiên gửi thư nèee 💗</p></div>
-        <p class="tiny center" id="publicStatus"></p>
+
+        <button class="primary-btn" data-next type="button">One last thing →</button>
       </div>
-      <div class="nav-actions"><button class="soft" data-prev>← BACK</button><button class="primary" data-next>NEXT ♡</button></div>
     </section>
 
-    <!-- 7. End -->
-    <section class="screen" id="screen-end" aria-label="Kết thúc">
-      <div class="card content-card center">
-        <div class="big-bow">🦢</div>
-        <p class="eyebrow">♡ UNTIL THE NEXT CHAPTER ♡</p>
-        <h2>THANK YOU FOR BEING HERE ♡</h2>
-        <p>Huhu, mọi người đã đi đến cuối birthday world rồiii</p>
-        <p>C.ơn mọi người vì đã đến và làm ngày đặc biệt của tớ trở nên đáng nhớ hơn</p>
-        <p>Xin gửi mọi người một ngàn chiếc ôm thật nhiều yêu thương nhaa</p>
-        <h2 class="closing">See you in my next chapter!<br>16, please be kind to me ♡</h2>
-        <p>— Nhiii ♡</p>
-        <div class="date-pill">01 · 01 · 2027</div>
-        <button class="soft" id="restart" type="button">BACK TO THE BEGINNING 🎀</button>
+    <!-- SCREEN 7: END -->
+    <section class="screen" id="screen-end">
+      <div class="content">
+        <div class="eyebrow">And that's not the end...</div>
+        <h1>Happy Birthday<br><span>Nhiii! ♡</span></h1>
+        <div class="illustration">🎂 🎀 🧸 🌷</div>
+        <p class="subtitle">
+          Chúc bạn có một tuổi 16 thật rực rỡ.
+          Mong mọi điều tốt đẹp sẽ luôn tìm đến bạn!
+        </p>
+        <div class="quote-card">With lots of love, always ♡</div>
+        <button class="secondary-btn" id="restartBtn" type="button">
+          Start again ↻
+        </button>
       </div>
-      <div class="nav-actions"><button class="soft" data-prev>← BACK</button><button class="soft" id="adminOpen" type="button">♡ NHIII'S ADMIN</button></div>
     </section>
 
-    <!-- Admin is separate and not part of visitor navigation -->
-    <section class="screen" id="screen-admin" aria-label="Khu vực quản trị">
-      <div class="card content-card">
-        <p class="eyebrow center">🔐 PRIVATE CORNER</p>
-        <h2 class="center">NHIII'S ADMIN ♡</h2>
-        <p class="center">Đăng nhập bằng tài khoản quản trị Firebase để xem thư riêng tư. Đừng chia sẻ mật khẩu nha Nhiii.</p>
-        <form id="adminLogin">
-          <label for="adminEmail">Email quản trị</label><input id="adminEmail" type="email" autocomplete="username" required>
-          <label for="adminPassword">Mật khẩu</label><input id="adminPassword" type="password" autocomplete="current-password" required>
-          <button class="primary full" type="submit">ADMIN SIGN IN ♡</button>
+    <!-- ADMIN -->
+    <section class="screen" id="screen-admin">
+      <div class="content">
+        <h2>Admin dashboard 🔐</h2>
+
+        <form id="adminLoginForm" class="letter-form">
+          <label>Email admin</label>
+          <input id="adminEmail" type="email" required placeholder="Admin email">
+
+          <label>Password</label>
+          <input id="adminPassword" type="password" required placeholder="Password">
+
+          <button class="primary-btn" type="submit">Login</button>
         </form>
-        <p class="feedback" id="adminStatus" aria-live="polite"></p>
-        <div id="privateLetters" class="letters-grid"></div>
-        <button class="soft" id="adminLogout" type="button" hidden>SIGN OUT</button>
+
+        <div id="adminPanel" hidden>
+          <p id="adminStatus"></p>
+          <div id="adminLetters"></div>
+          <button class="secondary-btn" id="logoutBtn" type="button">Logout</button>
+        </div>
+
+        <button class="secondary-btn" id="backFromAdmin" type="button">
+          Back to birthday page
+        </button>
       </div>
-      <div class="nav-actions"><button class="soft" id="adminBack">← BACK TO BIRTHDAY</button></div>
     </section>
+
   </main>
 
-  <div class="toast" id="toast" role="status" hidden></div>
-  <footer class="footer">Made with ♡ for Nhiii · 01.01.2027</footer>
+  <footer class="navigation" id="navigation">
+    <button class="nav-btn" id="prevBtn" type="button">← BACK</button>
+    <span>Made with ♡ for Nhiii</span>
+    <button class="nav-btn" id="nextBtn" type="button">NEXT →</button>
+  </footer>
+
+  <button class="admin-shortcut" id="adminShortcut" type="button">⚙</button>
 
   <script type="module" src="script.js"></script>
 </body>
