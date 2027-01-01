@@ -1,5 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 export const firebaseConfig = {
@@ -15,5 +17,6 @@ export const firebaseConfig = {
 export const ADMIN_UID = "Wy8YDpa4Z6aQEN8mCNdkELDq6lO2";
 
 const app = initializeApp(firebaseConfig);
+
 export const auth = getAuth(app);
 export const db = getFirestore(app);
