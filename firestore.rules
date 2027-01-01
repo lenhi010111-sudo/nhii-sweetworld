@@ -1,39 +1,92 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAdmin() {
-      return request.auth != null
-        && request.auth.uid == "n6TLcpF4r0aHejM6ZBwG2u7ZTkB2";
+
+    function signedIn() {
+      return request.auth != null;
     }
 
-    match /letters/{letterId} {
-      // Everyone can read only public letters.
-      // Private letters are readable only by the authenticated admin.
-      allow read: if resource.data.visibility == "public" || isAdmin();
+    function isAdmin() {
+      return signedIn()
+        && request.auth.uid == "Wy8YDpa4Z6aQEN8mCNdkELDq6lO2";
+    }
 
-      // Visitors may submit a public or private letter, but cannot set
-      // extra fields, alter timestamps, or read private letters afterwards.
-      allow create: if
-        request.resource.data.keys().hasOnly([
-          "nickname", "message", "sticker", "visibility", "createdAt"
+    // THÔNG TIN HIỂN THỊ CỦA THƯ
+    match /letters/{letterId} {
+
+      // Tài khoản đã đăng nhập được xem danh sách tất cả thư.
+      allow read: if signedIn();
+
+      // Khách chỉ được tạo thư bằng tài khoản của chính mình.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          "uid",
+          "nickname",
+          "sticker",
+          "visibility",
+          "createdAt"
         ])
         && request.resource.data.keys().hasAll([
-          "nickname", "message", "sticker", "visibility", "createdAt"
+          "uid",
+          "nickname",
+          "sticker",
+          "visibility",
+          "createdAt"
         ])
+        && request.resource.data.uid == request.auth.uid
         && request.resource.data.nickname is string
         && request.resource.data.nickname.size() >= 1
         && request.resource.data.nickname.size() <= 40
+        && request.resource.data.sticker is string
+        && request.resource.data.sticker.size() <= 8
+        && request.resource.data.visibility in [
+          "public",
+          "private"
+        ]
+        && request.resource.data.createdAt == request.time;
+
+      // Chỉ Admin được sửa hoặc xóa thông tin thư.
+      allow update, delete: if isAdmin();
+    }
+
+    // NỘI DUNG THƯ
+    match /letterContents/{letterId} {
+
+      // Admin đọc được tất cả thư.
+      // Khách chỉ đọc được nội dung thư công khai.
+      allow read: if isAdmin()
+        || (
+          signedIn()
+          && get(
+            /databases/$(database)/documents/letters/$(letterId)
+          ).data.visibility == "public"
+        );
+
+      // Nội dung thư phải thuộc tài khoản đã gửi metadata
+      // trong cùng một batch.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          "uid",
+          "message"
+        ])
+        && request.resource.data.keys().hasAll([
+          "uid",
+          "message"
+        ])
+        && request.resource.data.uid == request.auth.uid
         && request.resource.data.message is string
         && request.resource.data.message.size() >= 1
         && request.resource.data.message.size() <= 1500
-        && request.resource.data.sticker is string
-        && request.resource.data.sticker.size() <= 8
-        && request.resource.data.visibility in ["public", "private"]
-        && request.resource.data.createdAt == request.time;
+        && getAfter(
+          /databases/$(database)/documents/letters/$(letterId)
+        ).data.uid == request.auth.uid;
 
-      // No editing or deleting by visitors. Admin can moderate/delete
-      // only after adding an explicit admin-only delete/update rule if desired.
-      allow update, delete: if isAdmin();
+      // Không cho phép chỉnh sửa nội dung thư.
+      allow update: if false;
+
+      // Chỉ Admin được xóa nội dung thư.
+      allow delete: if isAdmin();
     }
   }
 }
