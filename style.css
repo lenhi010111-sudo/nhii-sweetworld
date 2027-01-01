@@ -45,8 +45,6 @@ p{line-height:1.85;margin:.8em 0}
 @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}}
 .tiny{font-size:.8rem;color:#a77b8e}
 .date-pill{display:inline-block;margin-top:16px;padding:9px 16px;border-radius:30px;background:#fff0f6;color:#b36b8c;font-size:.76rem;font-weight:800;letter-spacing:.08em}
-.photo-placeholder{height:180px;max-width:310px;margin:0 auto 20px;border:2px dashed #e9b9cd;border-radius:22px;background:linear-gradient(145deg,#fff0f6,#f4eafa);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.5rem;color:#c17d9d}
-.photo-placeholder small{font-size:.65rem;letter-spacing:.07em;margin-top:8px;text-align:center;padding:0 12px}
 .nav-actions{display:flex;justify-content:space-between;gap:12px;width:min(900px,100%);position:fixed;bottom:15px;left:50%;transform:translateX(-50%);padding:0 16px;pointer-events:none}
 .nav-actions button{pointer-events:auto;box-shadow:0 6px 18px #b8789320}
 .content-card{margin:0 auto 54px}
