@@ -111,9 +111,74 @@
       <div class="content">
         <div class="eyebrow">A little message from everyone</div>
         <h2>Birthday letters 💌</h2>
-        <p class="subtitle">Để lại một lời chúc cho Nhiii nha!</p>
+        
+<p class="subtitle">Để lại một lời chúc cho Nhiii nha!</p>
 
-        <form id="letterForm" class="letter-form">
+<!-- VISITOR AUTH -->
+<div id="visitorAuth" class="letter-form">
+
+  <h3>Welcome to the letter corner 💌</h3>
+  <p>Đăng nhập hoặc tạo tài khoản để gửi lời chúc nhé!</p>
+
+  <form id="visitorLoginForm">
+    <label>Email</label>
+    <input
+      id="visitorLoginEmail"
+      type="email"
+      required
+      placeholder="Email của bạn"
+    >
+
+    <label>Mật khẩu</label>
+    <input
+      id="visitorLoginPassword"
+      type="password"
+      required
+      placeholder="Mật khẩu"
+    >
+
+    <button class="primary-btn" type="submit">
+      Login ♡
+    </button>
+  </form>
+
+  <div class="quote-card">Don't have an account yet? 🎀</div>
+
+  <form id="visitorRegisterForm">
+    <label>Email</label>
+    <input
+      id="visitorRegisterEmail"
+      type="email"
+      required
+      placeholder="Email của bạn"
+    >
+
+    <label>Mật khẩu</label>
+    <input
+      id="visitorRegisterPassword"
+      type="password"
+      minlength="6"
+      required
+      placeholder="Ít nhất 6 ký tự"
+    >
+
+    <button class="primary-btn" type="submit">
+      Create account ✨
+    </button>
+  </form>
+
+  <p id="visitorAuthStatus"></p>
+</div>
+
+<div id="visitorLoggedIn" hidden>
+  <p id="visitorEmail"></p>
+  <button id="visitorLogoutBtn" class="secondary-btn" type="button">
+    Logout
+  </button>
+</div>
+
+<form id="letterForm" class="letter-form" hidden>
+
           <label for="nickname">Tên / biệt danh</label>
           <input id="nickname" maxlength="40" required placeholder="Tên của bạn...">
 
