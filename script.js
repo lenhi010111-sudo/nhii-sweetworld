@@ -266,82 +266,91 @@ $("#adminLogout").addEventListener("click",async()=>{
   $("#adminLogout").hidden=true;
 });
 
-// Original gentle piano melody for Nhiii's birthday.
-// Music starts only when the visitor taps the music button.
+
+// Disney Princess x Kawaii Birthday Music 🎀
+// Original playful, magical piano melody for Nhiii.
+
 let audioCtx = null;
 let musicTimer = null;
 let musicOn = false;
 let noteIndex = 0;
 
+const bpm = 112;
+const beat = 60 / bpm;
+
 const melody = [
-  72, 76, 79, 84, 79, 76, 74, 77,
-  81, 86, 81, 77, 76, 79, 84, 88,
-  86, 84, 81, 79, 76, 79, 81, 84,
-  79, 76, 74, 72, 76, 79, 76, 72
+  84, 88, 91, 96, 93, 91, 88, 91,
+  86, 89, 93, 98, 96, 93, 89, 86,
+  88, 91, 96, 100, 98, 96, 93, 91,
+  89, 93, 96, 101, 100, 96, 93, 89,
+
+  84, 88, 91, 96, 100, 96, 93, 91,
+  86, 89, 93, 98, 101, 98, 93, 89,
+  88, 91, 96, 100, 103, 100, 96, 93,
+  91, 88, 84, 88, 91, 96, 100, 96
 ];
 
-const harmony = [
+const bass = [
   48, 55, 60, 55,
   45, 52, 57, 52,
   41, 48, 53, 48,
   43, 50, 55, 50
 ];
 
+const sparkleNotes = [108, 103, 100, 105, 108, 105, 100, 103];
+
 function midiToHz(midi) {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 
-// A soft plucked tone with a few harmonics to imitate a piano.
-function playPiano(midi, volume = 0.12, duration = 1.7) {
+function piano(midi, volume = 0.1, duration = 1.1) {
   if (!audioCtx) return;
 
   const now = audioCtx.currentTime;
-  const fundamental = midiToHz(midi);
+  const freq = midiToHz(midi);
   const master = audioCtx.createGain();
 
   master.gain.setValueAtTime(0.0001, now);
-  master.gain.exponentialRampToValueAtTime(volume, now + 0.012);
+  master.gain.exponentialRampToValueAtTime(volume, now + 0.015);
   master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
   master.connect(audioCtx.destination);
 
-  [1, 2, 3].forEach((harmonic, index) => {
-    const oscillator = audioCtx.createOscillator();
+  [1, 2, 3].forEach((harmonic, i) => {
+    const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
 
-    oscillator.type = "sine";
-    oscillator.frequency.value = fundamental * harmonic;
+    osc.type = "triangle";
+    osc.frequency.value = freq * harmonic;
+    gain.gain.value = [1, 0.2, 0.045][i];
 
-    gain.gain.value = index === 0 ? 1 : index === 1 ? 0.22 : 0.07;
-
-    oscillator.connect(gain);
+    osc.connect(gain);
     gain.connect(master);
 
-    oscillator.start(now);
-    oscillator.stop(now + duration + 0.05);
+    osc.start(now);
+    osc.stop(now + duration + 0.05);
   });
 }
 
-// A tiny bell-like accent for a fairytale feeling.
-function playBell(midi) {
+function sparkle(midi) {
   if (!audioCtx) return;
 
   const now = audioCtx.currentTime;
-  const oscillator = audioCtx.createOscillator();
+  const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
 
-  oscillator.type = "sine";
-  oscillator.frequency.value = midiToHz(midi);
+  osc.type = "sine";
+  osc.frequency.value = midiToHz(midi);
 
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.025, now + 0.01);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+  gain.gain.exponentialRampToValueAtTime(0.025, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
 
-  oscillator.connect(gain);
+  osc.connect(gain);
   gain.connect(audioCtx.destination);
 
-  oscillator.start(now);
-  oscillator.stop(now + 1.5);
+  osc.start(now);
+  osc.stop(now + 0.85);
 }
 
 function playMusicStep() {
@@ -350,22 +359,60 @@ function playMusicStep() {
   const step = noteIndex % melody.length;
   const note = melody[step];
 
-  // Main piano melody.
-  playPiano(note, 0.11, 1.65);
+  piano(note, 0.105, 1.05);
 
-  // Soft lower notes underneath the melody.
   if (step % 2 === 0) {
-    const bassNote = harmony[(Math.floor(step / 2)) % harmony.length];
-    playPiano(bassNote, 0.045, 2.1);
+    const chordIndex = Math.floor(step / 8) % bass.length;
+    piano(bass[chordIndex], 0.035, 1.5);
+    piano(bass[(chordIndex + 1) % bass.length] + 12, 0.022, 1.1);
   }
 
-  // Occasional high sparkling notes.
-  if (step % 8 === 0) {
-    playBell(note + 12);
+  if (step % 4 === 0) {
+    sparkle(sparkleNotes[Math.floor(step / 4) % sparkleNotes.length]);
+  }
+
+  if (step % 16 === 15) {
+    sparkle(note + 12);
   }
 
   noteIndex++;
 }
+
+$("#musicToggle").addEventListener("click", async () => {
+  const button = $("#musicToggle");
+
+  if (!musicOn) {
+    try {
+      audioCtx = audioCtx || new (
+        window.AudioContext || window.webkitAudioContext
+      )();
+
+      await audioCtx.resume();
+
+      musicOn = true;
+      button.textContent = "♫ PAUSE MUSIC";
+      button.setAttribute("aria-pressed", "true");
+
+      playMusicStep();
+      musicTimer = setInterval(playMusicStep, beat * 500);
+
+    } catch (error) {
+      console.error("MUSIC ERROR:", error);
+      showToast("Chưa phát được nhạc, thử lại nha 💗");
+    }
+  } else {
+    musicOn = false;
+    clearInterval(musicTimer);
+    musicTimer = null;
+
+    if (audioCtx) {
+      await audioCtx.suspend();
+    }
+
+    button.textContent = "♫ PLAY MUSIC";
+    button.setAttribute("aria-pressed", "false");
+  }
+});
 
 $("#musicToggle").addEventListener("click", async () => {
   const button = $("#musicToggle");
