@@ -1,3 +1,4 @@
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -18,7 +19,7 @@ function showToast(message) {
 }
 function confetti() {
   const bits = ["💗","🎀","✨","🌸","🧁","♡","🦢"];
-  for (let i=0;i<30;i++) {
+  for (let i=0;i&lt;30;i++) {
     const el = document.createElement("span");
     el.className = "spark";
     el.textContent = bits[Math.floor(Math.random()*bits.length)];
@@ -44,7 +45,7 @@ function goTo(name) {
 }
 function nextScreen() {
   const idx = screens.indexOf(currentScreen);
-  if (idx >= 0 && idx < screens.length-1) goTo(screens[idx+1]);
+  if (idx >= 0 && idx &lt; screens.length-1) goTo(screens[idx+1]);
 }
 function prevScreen() {
   const idx = screens.indexOf(currentScreen);
@@ -123,20 +124,20 @@ function finishQuiz(){
   $("#quizBar").style.width="100%";
   $("#qCount").textContent="FINISHED ♡";
   let message;
-  if(score<=3) message="Hmmm, có vẻ mọi người cần tìm hiểu Nhiii thêm ồiii =)))";
-  else if(score<=6) message="Cũng biết kha khá về tuii đấy nháaa 😼";
-  else if(score<=9) message="Ủa alo, sao hiểu tui dữ vậyyy 🙀";
-  else if(score<=14) message="CHÍNH THỨC LÀ FAN CỨNG CỦA NHIII! Xin tặng bạn một chiếc vương miện công chúaaa 👑";
+  if(score&lt;=3) message="Hmmm, có vẻ mọi người cần tìm hiểu Nhiii thêm ồiii =)))";
+  else if(score&lt;=6) message="Cũng biết kha khá về tuii đấy nháaa 😼";
+  else if(score&lt;=9) message="Ủa alo, sao hiểu tui dữ vậyyy 🙀";
+  else if(score&lt;=14) message="CHÍNH THỨC LÀ FAN CỨNG CỦA NHIII! Xin tặng bạn một chiếc vương miện công chúaaa 👑";
   else message="Bộ thíc tui hay gì mò hỉu tui hơn cả tui nữa daa😽";
   $("#scoreResult").hidden=false;
-  $("#scoreResult").innerHTML=`<h2>Bạn được ${score}/15 điểm 💗</h2><p>${message}</p><button class="soft" id="playAgain" type="button">CHƠI LẠI ♡</button>`;
+  $("#scoreResult").innerHTML=`&lt;h2&gt;Bạn được ${score}/15 điểm 💗&lt;/h2&gt;&lt;p&gt;${message}&lt;/p&gt;&lt;button class="soft" id="playAgain" type="button"&gt;CHƠI LẠI ♡&lt;/button&gt;`;
   $("#playAgain").addEventListener("click",()=>{
     qIndex=0;score=0;$("#scoreResult").hidden=true;renderQuestion();
   });
 }
 $("#nextQuestion").addEventListener("click",()=>{
   qIndex++;
-  if(qIndex<quiz.length)renderQuestion();else finishQuiz();
+  if(qIndex&lt;quiz.length)renderQuestion();else finishQuiz();
 });
 renderQuestion();
 
@@ -185,14 +186,14 @@ function makeLetterCard(data, privateMode=false){
 async function loadPublicLetters(){
   const host=$("#publicLetters");
   if(!initFirebase()){
-    host.innerHTML="<p class='tiny'>Bảng lời chúc sẽ hiện thư sau khi Nhiii kết nối Firebase theo README nhaaa 💌</p>";
+    host.innerHTML="&lt;p class='tiny'&gt;Bảng lời chúc sẽ hiện thư sau khi Nhiii kết nối Firebase theo README nhaaa 💌&lt;/p&gt;";
     return;
   }
   try{
     const q=query(collection(db,"letters"),where("visibility","==","public"),orderBy("createdAt","desc"),limit(100));
     const snap=await getDocs(q);
     host.innerHTML="";
-    if(snap.empty){host.innerHTML="<p class='tiny'>Chưa có lời chúc công khai nào. Hãy là người đầu tiên gửi thư nèee 💗</p>";return;}
+    if(snap.empty){host.innerHTML="&lt;p class='tiny'&gt;Chưa có lời chúc công khai nào. Hãy là người đầu tiên gửi thư nèee 💗&lt;/p&gt;";return;}
     snap.forEach(doc=>host.append(makeLetterCard(doc.data())));
   }catch(err){
     $("#publicStatus").textContent="Chưa tải được lời chúc. Nhiii kiểm tra Firebase và Firestore Rules nha.";
@@ -248,7 +249,7 @@ async function loadPrivateLetters(){
     const q=query(collection(db,"letters"),where("visibility","==","private"),orderBy("createdAt","desc"),limit(200));
     const snap=await getDocs(q),host=$("#privateLetters");
     host.innerHTML="";
-    if(snap.empty)host.innerHTML="<p class='tiny'>Chưa có thư riêng tư nào nè.</p>";
+    if(snap.empty)host.innerHTML="&lt;p class='tiny'&gt;Chưa có thư riêng tư nào nè.&lt;/p&gt;";
     snap.forEach(doc=>host.append(makeLetterCard(doc.data(),true)));
     $("#adminStatus").textContent=`Đã tải ${snap.size} thư riêng tư.`;
     $("#adminLogout").hidden=false;
@@ -265,25 +266,136 @@ $("#adminLogout").addEventListener("click",async()=>{
   $("#adminLogout").hidden=true;
 });
 
-// A gentle original synthesized music-box melody; starts only after visitor taps.
-let audioCtx=null,musicTimer=null,musicOn=false,noteIndex=0;
-const notes=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23];
-function playNote(freq){
-  if(!audioCtx)return;
-  const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-  osc.type="sine";osc.frequency.value=freq;
-  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.03);gain.gain.exponentialRampToValueAtTime(.0001,now+.9);
-  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.95);
+// Original gentle piano melody for Nhiii's birthday.
+// Music starts only when the visitor taps the music button.
+let audioCtx = null;
+let musicTimer = null;
+let musicOn = false;
+let noteIndex = 0;
+
+const melody = [
+  72, 76, 79, 84, 79, 76, 74, 77,
+  81, 86, 81, 77, 76, 79, 84, 88,
+  86, 84, 81, 79, 76, 79, 81, 84,
+  79, 76, 74, 72, 76, 79, 76, 72
+];
+
+const harmony = [
+  48, 55, 60, 55,
+  45, 52, 57, 52,
+  41, 48, 53, 48,
+  43, 50, 55, 50
+];
+
+function midiToHz(midi) {
+  return 440 * Math.pow(2, (midi - 69) / 12);
 }
-$("#musicToggle").addEventListener("click",async()=>{
-  if(!musicOn){
-    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-    await audioCtx.resume();musicOn=true;
-    $("#musicToggle").textContent="♫ PAUSE MUSIC";$("#musicToggle").setAttribute("aria-pressed","true");
-    playNote(notes[noteIndex++%notes.length]);
-    musicTimer=setInterval(()=>playNote(notes[noteIndex++%notes.length]),480);
-  }else{
-    musicOn=false;clearInterval(musicTimer);
-    $("#musicToggle").textContent="♫ PLAY MUSIC";$("#musicToggle").setAttribute("aria-pressed","false");
+
+// A soft plucked tone with a few harmonics to imitate a piano.
+function playPiano(midi, volume = 0.12, duration = 1.7) {
+  if (!audioCtx) return;
+
+  const now = audioCtx.currentTime;
+  const fundamental = midiToHz(midi);
+  const master = audioCtx.createGain();
+
+  master.gain.setValueAtTime(0.0001, now);
+  master.gain.exponentialRampToValueAtTime(volume, now + 0.012);
+  master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+  master.connect(audioCtx.destination);
+
+  [1, 2, 3].forEach((harmonic, index) => {
+    const oscillator = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = fundamental * harmonic;
+
+    gain.gain.value = index === 0 ? 1 : index === 1 ? 0.22 : 0.07;
+
+    oscillator.connect(gain);
+    gain.connect(master);
+
+    oscillator.start(now);
+    oscillator.stop(now + duration + 0.05);
+  });
+}
+
+// A tiny bell-like accent for a fairytale feeling.
+function playBell(midi) {
+  if (!audioCtx) return;
+
+  const now = audioCtx.currentTime;
+  const oscillator = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = midiToHz(midi);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.025, now + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+  oscillator.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  oscillator.start(now);
+  oscillator.stop(now + 1.5);
+}
+
+function playMusicStep() {
+  if (!audioCtx || !musicOn) return;
+
+  const step = noteIndex % melody.length;
+  const note = melody[step];
+
+  // Main piano melody.
+  playPiano(note, 0.11, 1.65);
+
+  // Soft lower notes underneath the melody.
+  if (step % 2 === 0) {
+    const bassNote = harmony[(Math.floor(step / 2)) % harmony.length];
+    playPiano(bassNote, 0.045, 2.1);
+  }
+
+  // Occasional high sparkling notes.
+  if (step % 8 === 0) {
+    playBell(note + 12);
+  }
+
+  noteIndex++;
+}
+
+$("#musicToggle").addEventListener("click", async () => {
+  const button = $("#musicToggle");
+
+  if (!musicOn) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+
+      await audioCtx.resume();
+
+      musicOn = true;
+      button.textContent = "♫ PAUSE MUSIC";
+      button.setAttribute("aria-pressed", "true");
+
+      playMusicStep();
+      musicTimer = setInterval(playMusicStep, 500);
+    } catch (error) {
+      console.error("MUSIC ERROR:", error);
+      showToast("Chưa phát được nhạc. Thử chạm lại nha 💗");
+    }
+  } else {
+    musicOn = false;
+    clearInterval(musicTimer);
+    musicTimer = null;
+
+    if (audioCtx) {
+      await audioCtx.suspend();
+    }
+
+    button.textContent = "♫ PLAY MUSIC";
+    button.setAttribute("aria-pressed", "false");
   }
 });
