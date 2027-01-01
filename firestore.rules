@@ -12,22 +12,26 @@ service cloud.firestore {
         && request.auth.uid == "Wy8YDpa4Z6aQEN8mCNdkELDq6lO2";
     }
 
-    // THÔNG TIN HIỂN THỊ CỦA THƯ
+    function validVisibility(value) {
+      return value == "public" || value == "private";
+    }
+
     match /letters/{letterId} {
 
-      // Tài khoản đã đăng nhập được xem danh sách tất cả thư.
-      allow read: if signedIn();
+      // Ai cũng xem được thông tin hiển thị của thiệp.
+      // Không có nội dung lời nhắn ở collection này.
+      allow read: if true;
 
-      // Khách chỉ được tạo thư bằng tài khoản của chính mình.
+      // Tạo metadata cùng lúc với nội dung thư.
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly([
+        && request.resource.data.keys().hasAll([
           "uid",
           "nickname",
           "sticker",
           "visibility",
           "createdAt"
         ])
-        && request.resource.data.keys().hasAll([
+        && request.resource.data.keys().hasOnly([
           "uid",
           "nickname",
           "sticker",
@@ -36,57 +40,52 @@ service cloud.firestore {
         ])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.nickname is string
-        && request.resource.data.nickname.size() >= 1
+        && request.resource.data.nickname.size() > 0
         && request.resource.data.nickname.size() <= 40
         && request.resource.data.sticker is string
-        && request.resource.data.sticker.size() <= 8
-        && request.resource.data.visibility in [
-          "public",
-          "private"
-        ]
-        && request.resource.data.createdAt == request.time;
+        && validVisibility(request.resource.data.visibility)
+        && request.resource.data.createdAt == request.time
+        && getAfter(
+          /databases/$(database)/documents/letterContents/$(letterId)
+        ).data.uid == request.auth.uid
+        && getAfter(
+          /databases/$(database)/documents/letterContents/$(letterId)
+        ).data.visibility == request.resource.data.visibility;
 
-      // Chỉ Admin được sửa hoặc xóa thông tin thư.
       allow update, delete: if isAdmin();
     }
 
-    // NỘI DUNG THƯ
     match /letterContents/{letterId} {
 
-      // Admin đọc được tất cả thư.
-      // Khách chỉ đọc được nội dung thư công khai.
+      // Nội dung thư công khai ai cũng đọc được.
+      // Nội dung riêng tư chỉ Admin đọc được.
       allow read: if isAdmin()
-        || (
-          signedIn()
-          && get(
-            /databases/$(database)/documents/letters/$(letterId)
-          ).data.visibility == "public"
-        );
+        || resource.data.visibility == "public";
 
-      // Nội dung thư phải thuộc tài khoản đã gửi metadata
-      // trong cùng một batch.
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly([
-          "uid",
-          "message"
-        ])
         && request.resource.data.keys().hasAll([
           "uid",
-          "message"
+          "message",
+          "visibility"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "uid",
+          "message",
+          "visibility"
         ])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.message is string
-        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() > 0
         && request.resource.data.message.size() <= 1500
+        && validVisibility(request.resource.data.visibility)
         && getAfter(
           /databases/$(database)/documents/letters/$(letterId)
-        ).data.uid == request.auth.uid;
+        ).data.uid == request.auth.uid
+        && getAfter(
+          /databases/$(database)/documents/letters/$(letterId)
+        ).data.visibility == request.resource.data.visibility;
 
-      // Không cho phép chỉnh sửa nội dung thư.
-      allow update: if false;
-
-      // Chỉ Admin được xóa nội dung thư.
-      allow delete: if isAdmin();
+      allow update, delete: if isAdmin();
     }
   }
 }
