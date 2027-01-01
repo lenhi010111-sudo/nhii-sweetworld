@@ -1,6 +1,6 @@
-// Nhiii: dán Firebase Web App config vào đây sau khi tạo project.
-// Không dán mật khẩu vào file này. Firebase config không phải mật khẩu,
-// nhưng quyền đọc/ghi vẫn phải được bảo vệ bằng Firestore Security Rules.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 export const firebaseConfig = {
   apiKey: "AIzaSyAQoDJnmdtO6Gf_bKALy5_rw3vvoha_ANE",
@@ -12,7 +12,9 @@ export const firebaseConfig = {
   measurementId: "G-YWS53TCF5W"
 };
 
-
-// Sau khi tạo tài khoản quản trị trong Firebase Authentication,
-// lấy UID của tài khoản đó rồi dán vào đây VÀ trong firestore.rules.
 export const ADMIN_UID = "n6TLcpF4r0aHejM6ZBwG2u7ZTkB2";
+
+const app = initializeApp(firebaseConfig);
+
+export const auth = getAuth(app);
+export const db = getFirestore(app);
