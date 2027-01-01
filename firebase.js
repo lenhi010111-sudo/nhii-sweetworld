@@ -12,9 +12,8 @@ export const firebaseConfig = {
   measurementId: "G-YWS53TCF5W"
 };
 
-export const ADMIN_UID = "n6TLcpF4r0aHejM6ZBwG2u7ZTkB2";
+export const ADMIN_UID = "Wy8YDpa4Z6aQEN8mCNdkELDq6lO2";
 
 const app = initializeApp(firebaseConfig);
-
 export const auth = getAuth(app);
 export const db = getFirestore(app);
